@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream-50:   #FDFAF6;
+  --color-cream-100:  #FAF0E6;
+  --color-cream-200:  #F0DCC8;
+  --color-cream-300:  #E5C9AA;
+  --color-cream-400:  #D4AA82;
+  --color-cream-500:  #C2895A;
+
+  --color-mocha-50:   #FDF5EE;
+  --color-mocha-100:  #F5E6D3;
+  --color-mocha-200:  #E8CDB5;
+  --color-mocha-300:  #D4AA8A;
+  --color-mocha-400:  #B88460;
+  --color-mocha-500:  #9A6040;
+  --color-mocha-600:  #7D4428;
+  --color-mocha-700:  #5C3320;
+  --color-mocha-800:  #3D1F10;
+  --color-mocha-900:  #1C0A00;
+  --color-mocha-950:  #0D0400;
+
+  --color-terra-50:   #FFF2ED;
+  --color-terra-100:  #FFE0CC;
+  --color-terra-200:  #FFC299;
+  --color-terra-300:  #FF9D66;
+  --color-terra-400:  #E87A42;
+  --color-terra-500:  #C65D2B;
+  --color-terra-600:  #A84620;
+  --color-terra-700:  #8A3318;
+  --color-terra-800:  #6B2010;
+  --color-terra-900:  #4D1008;
+
+  --color-sage-50:    #F0F5EB;
+  --color-sage-100:   #DCEBD0;
+  --color-sage-200:   #B9D7A1;
+  --color-sage-300:   #93C07A;
+  --color-sage-400:   #72A556;
+  --color-sage-500:   #5A8A3D;
+  --color-sage-600:   #456E2E;
+  --color-sage-700:   #325221;
+  --color-sage-800:   #213716;
+  --color-sage-900:   #111D0A;
+
+  --color-teal-50:    #E0F0EE;
+  --color-teal-100:   #B3D9D4;
+  --color-teal-200:   #80C0B8;
+  --color-teal-300:   #4DA89D;
+  --color-teal-400:   #3E9688;
+  --color-teal-500:   #2D7D6F;
+  --color-teal-600:   #1F6058;
+  --color-teal-700:   #134540;
+  --color-teal-800:   #082D2A;
+  --color-teal-900:   #021613;
+
+  --color-gold-50:    #FDF5E0;
+  --color-gold-100:   #FAE6B0;
+  --color-gold-200:   #F5D07A;
+  --color-gold-300:   #F0C96A;
+  --color-gold-400:   #E8B84B;
+  --color-gold-500:   #D4A236;
+  --color-gold-600:   #B88420;
+  --color-gold-700:   #906410;
+  --color-gold-800:   #6B4608;
+  --color-gold-900:   #402A02;
+
+  --color-rose-400:   #E87070;
+  --color-rose-500:   #D4565A;
+  --color-rose-600:   #B83840;
+
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-sans:    'Nunito', 'DM Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', 'Geist Mono', monospace;
+
+  --radius-xs:  0.1875rem;
+  --radius-3xl: 3rem;
+
+  --shadow-terra: 0 8px 24px rgba(198, 93, 43, 0.25);
+  --shadow-focus: 0 0 0 3px rgba(198, 93, 43, 0.35);
+
+  --animate-duration-instant:  50ms;
+  --animate-duration-fast:     150ms;
+  --animate-duration-slow:     400ms;
+  --animate-duration-slower:   600ms;
+  --animate-duration-dramatic: 1200ms;
+}
+
+:root {
+  --bg:      #FAF0E6;
+  --surface: #ffffff;
+  --text:    #1C0A00;
+  --muted:   #7D4428;
+  --accent:  #C65D2B;
+  --border:  #E5C9AA;
+  --nav-h:   72px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}

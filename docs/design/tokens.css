@@ -1,0 +1,288 @@
+/* =============================================================
+   ONEA — Design Tokens
+   Stack : Next.js 16 · React 19 · Tailwind CSS v4 · TypeScript
+   ============================================================= */
+
+:root {
+
+  /* -----------------------------------------------------------
+     COULEURS — Primitives
+  ----------------------------------------------------------- */
+
+  /* Crème (arrière-plans) */
+  --cream-50:   #FDFAF6;
+  --cream-100:  #FAF0E6;
+  --cream-200:  #F0DCC8;
+  --cream-300:  #E5C9AA;
+  --cream-400:  #D4AA82;
+  --cream-500:  #C2895A;
+
+  /* Moka (texte / structure) */
+  --mocha-50:   #FDF5EE;
+  --mocha-100:  #F5E6D3;
+  --mocha-200:  #E8CDB5;
+  --mocha-300:  #D4AA8A;
+  --mocha-400:  #B88460;
+  --mocha-500:  #9A6040;
+  --mocha-600:  #7D4428;
+  --mocha-700:  #5C3320;
+  --mocha-800:  #3D1F10;
+  --mocha-900:  #1C0A00;
+  --mocha-950:  #0D0400;
+
+  /* Terre cuite (accent principal) */
+  --terra-50:   #FFF2ED;
+  --terra-100:  #FFE0CC;
+  --terra-200:  #FFC299;
+  --terra-300:  #FF9D66;
+  --terra-400:  #E87A42;
+  --terra-500:  #C65D2B;
+  --terra-600:  #A84620;
+  --terra-700:  #8A3318;
+  --terra-800:  #6B2010;
+  --terra-900:  #4D1008;
+
+  /* Sauge (accent secondaire — catégorie Coffee) */
+  --sage-50:    #F0F5EB;
+  --sage-100:   #DCEBD0;
+  --sage-200:   #B9D7A1;
+  --sage-300:   #93C07A;
+  --sage-400:   #72A556;
+  --sage-500:   #5A8A3D;
+  --sage-600:   #456E2E;
+  --sage-700:   #325221;
+  --sage-800:   #213716;
+  --sage-900:   #111D0A;
+
+  /* Sarcelle (accent tertiaire — catégorie Drinks) */
+  --teal-50:    #E0F0EE;
+  --teal-100:   #B3D9D4;
+  --teal-200:   #80C0B8;
+  --teal-300:   #4DA89D;
+  --teal-400:   #3E9688;
+  --teal-500:   #2D7D6F;
+  --teal-600:   #1F6058;
+  --teal-700:   #134540;
+  --teal-800:   #082D2A;
+  --teal-900:   #021613;
+
+  /* Or (mise en valeur — catégorie Tea / prix) */
+  --gold-50:    #FDF5E0;
+  --gold-100:   #FAE6B0;
+  --gold-200:   #F5D07A;
+  --gold-300:   #F0C96A;
+  --gold-400:   #E8B84B;
+  --gold-500:   #D4A236;
+  --gold-600:   #B88420;
+  --gold-700:   #906410;
+  --gold-800:   #6B4608;
+  --gold-900:   #402A02;
+
+  /* Rose (catégorie Bakery) */
+  --rose-400:   #E87070;
+  --rose-500:   #D4565A;
+  --rose-600:   #B83840;
+
+  /* Neutres */
+  --white:      #FFFFFF;
+  --black:      #000000;
+
+  /* -----------------------------------------------------------
+     COULEURS — Sémantiques
+  ----------------------------------------------------------- */
+
+  /* Arrière-plans */
+  --color-bg-base:         var(--cream-100);
+  --color-bg-surface:      var(--white);
+  --color-bg-elevated:     var(--cream-50);
+  --color-bg-muted:        var(--cream-200);
+  --color-bg-inverse:      var(--mocha-900);
+  --color-bg-overlay:      rgba(28, 10, 0, 0.55);
+
+  /* Texte */
+  --color-text-primary:    var(--mocha-900);
+  --color-text-secondary:  var(--mocha-700);
+  --color-text-tertiary:   var(--mocha-500);
+  --color-text-inverse:    var(--cream-100);
+  --color-text-disabled:   var(--mocha-400);
+  --color-text-accent:     var(--terra-500);
+
+  /* Bordures */
+  --color-border-subtle:   var(--cream-200);
+  --color-border-default:  var(--cream-300);
+  --color-border-strong:   var(--cream-400);
+  --color-border-inverse:  rgba(250, 240, 230, 0.2);
+
+  /* Accents */
+  --color-accent:          var(--terra-500);
+  --color-accent-hover:    var(--terra-600);
+  --color-accent-light:    var(--terra-100);
+  --color-accent-2:        var(--sage-500);
+  --color-accent-3:        var(--teal-500);
+  --color-accent-4:        var(--gold-500);
+
+  /* Statuts */
+  --color-success:         var(--sage-500);
+  --color-success-light:   var(--sage-100);
+  --color-warning:         var(--gold-500);
+  --color-warning-light:   var(--gold-100);
+  --color-error:           var(--rose-500);
+  --color-error-light:     #FFE4E4;
+  --color-info:            var(--teal-500);
+  --color-info-light:      var(--teal-50);
+
+  /* -----------------------------------------------------------
+     TYPOGRAPHIE
+  ----------------------------------------------------------- */
+
+  --font-display:  'Fraunces', 'Georgia', serif;
+  --font-sans:     'Nunito', 'DM Sans', sans-serif;
+  --font-mono:     'JetBrains Mono', 'Geist Mono', monospace;
+
+  /* Tailles */
+  --text-2xs:  0.625rem;   /* 10px */
+  --text-xs:   0.75rem;    /* 12px */
+  --text-sm:   0.875rem;   /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-md:   1.125rem;   /* 18px */
+  --text-lg:   1.25rem;    /* 20px */
+  --text-xl:   1.5rem;     /* 24px */
+  --text-2xl:  1.875rem;   /* 30px */
+  --text-3xl:  2.25rem;    /* 36px */
+  --text-4xl:  3rem;       /* 48px */
+  --text-5xl:  3.75rem;    /* 60px */
+  --text-6xl:  4.5rem;     /* 72px */
+  --text-7xl:  6rem;       /* 96px */
+
+  /* Graisses */
+  --weight-light:     300;
+  --weight-regular:   400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+  --weight-black:     900;
+
+  /* Interlignage */
+  --leading-none:    1;
+  --leading-tight:   1.15;
+  --leading-snug:    1.375;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose:   2;
+
+  /* Espacement des lettres */
+  --tracking-tighter: -0.04em;
+  --tracking-tight:   -0.02em;
+  --tracking-normal:   0em;
+  --tracking-wide:     0.04em;
+  --tracking-wider:    0.08em;
+  --tracking-widest:   0.18em;
+
+  /* -----------------------------------------------------------
+     ESPACEMENT
+  ----------------------------------------------------------- */
+
+  --space-px:   1px;
+  --space-0:    0;
+  --space-0-5:  0.125rem;  /*  2px */
+  --space-1:    0.25rem;   /*  4px */
+  --space-1-5:  0.375rem;  /*  6px */
+  --space-2:    0.5rem;    /*  8px */
+  --space-2-5:  0.625rem;  /* 10px */
+  --space-3:    0.75rem;   /* 12px */
+  --space-3-5:  0.875rem;  /* 14px */
+  --space-4:    1rem;      /* 16px */
+  --space-5:    1.25rem;   /* 20px */
+  --space-6:    1.5rem;    /* 24px */
+  --space-7:    1.75rem;   /* 28px */
+  --space-8:    2rem;      /* 32px */
+  --space-10:   2.5rem;    /* 40px */
+  --space-12:   3rem;      /* 48px */
+  --space-14:   3.5rem;    /* 56px */
+  --space-16:   4rem;      /* 64px */
+  --space-20:   5rem;      /* 80px */
+  --space-24:   6rem;      /* 96px */
+  --space-28:   7rem;      /* 112px */
+  --space-32:   8rem;      /* 128px */
+  --space-40:   10rem;     /* 160px */
+  --space-48:   12rem;     /* 192px */
+
+  /* -----------------------------------------------------------
+     RAYONS DE BORDURE
+  ----------------------------------------------------------- */
+
+  --radius-none:  0;
+  --radius-xs:    0.1875rem; /*  3px */
+  --radius-sm:    0.25rem;   /*  4px */
+  --radius-base:  0.5rem;    /*  8px */
+  --radius-md:    0.75rem;   /* 12px */
+  --radius-lg:    1rem;      /* 16px */
+  --radius-xl:    1.5rem;    /* 24px */
+  --radius-2xl:   2rem;      /* 32px */
+  --radius-3xl:   3rem;      /* 48px */
+  --radius-full:  9999px;
+
+  /* -----------------------------------------------------------
+     OMBRES
+  ----------------------------------------------------------- */
+
+  --shadow-xs:    0 1px 2px rgba(28, 10, 0, 0.06);
+  --shadow-sm:    0 1px 3px rgba(28, 10, 0, 0.10), 0 1px 2px rgba(28, 10, 0, 0.06);
+  --shadow-md:    0 4px 6px rgba(28, 10, 0, 0.08), 0 2px 4px rgba(28, 10, 0, 0.05);
+  --shadow-lg:    0 10px 20px rgba(28, 10, 0, 0.10), 0 4px 8px rgba(28, 10, 0, 0.04);
+  --shadow-xl:    0 20px 30px rgba(28, 10, 0, 0.12), 0 8px 12px rgba(28, 10, 0, 0.06);
+  --shadow-2xl:   0 30px 60px rgba(28, 10, 0, 0.18);
+  --shadow-inner: inset 0 2px 4px rgba(28, 10, 0, 0.08);
+  --shadow-terra: 0 8px 24px rgba(198, 93, 43, 0.25);
+  --shadow-focus: 0 0 0 3px rgba(198, 93, 43, 0.35);
+
+  /* -----------------------------------------------------------
+     MOUVEMENT
+  ----------------------------------------------------------- */
+
+  /* Durées */
+  --duration-instant:   50ms;
+  --duration-fast:      150ms;
+  --duration-base:      250ms;
+  --duration-slow:      400ms;
+  --duration-slower:    600ms;
+  --duration-sluggish:  900ms;
+  --duration-dramatic: 1200ms;
+
+  /* Courbes d'accélération */
+  --ease-default:  cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in:       cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:      cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-bounce:   cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth:   cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* -----------------------------------------------------------
+     Z-INDEX
+  ----------------------------------------------------------- */
+
+  --z-behind:    -1;
+  --z-base:       0;
+  --z-raised:     10;
+  --z-dropdown:   100;
+  --z-sticky:     200;
+  --z-overlay:    300;
+  --z-modal:      400;
+  --z-toast:      500;
+  --z-tooltip:    600;
+
+  /* -----------------------------------------------------------
+     MISE EN PAGE (Layout)
+  ----------------------------------------------------------- */
+
+  --container-sm:   640px;
+  --container-md:   768px;
+  --container-lg:   1024px;
+  --container-xl:   1280px;
+  --container-2xl:  1536px;
+
+  --nav-height:   72px;
+  --sidebar-width: 280px;
+
+}

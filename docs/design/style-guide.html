@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onea. — Système de Conception</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Nunito:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Tokens ─────────────────────────────────────────────── */
+    :root {
+      --cream-50: #FDFAF6; --cream-100: #FAF0E6; --cream-200: #F0DCC8;
+      --cream-300: #E5C9AA; --cream-400: #D4AA82; --cream-500: #C2895A;
+      --mocha-50: #FDF5EE; --mocha-100: #F5E6D3; --mocha-200: #E8CDB5;
+      --mocha-300: #D4AA8A; --mocha-400: #B88460; --mocha-500: #9A6040;
+      --mocha-600: #7D4428; --mocha-700: #5C3320; --mocha-800: #3D1F10;
+      --mocha-900: #1C0A00; --mocha-950: #0D0400;
+      --terra-50: #FFF2ED; --terra-100: #FFE0CC; --terra-200: #FFC299;
+      --terra-300: #FF9D66; --terra-400: #E87A42; --terra-500: #C65D2B;
+      --terra-600: #A84620; --terra-700: #8A3318; --terra-800: #6B2010;
+      --terra-900: #4D1008;
+      --sage-50: #F0F5EB; --sage-100: #DCEBD0; --sage-200: #B9D7A1;
+      --sage-300: #93C07A; --sage-400: #72A556; --sage-500: #5A8A3D;
+      --sage-600: #456E2E; --sage-700: #325221; --sage-800: #213716;
+      --sage-900: #111D0A;
+      --teal-50: #E0F0EE; --teal-100: #B3D9D4; --teal-200: #80C0B8;
+      --teal-300: #4DA89D; --teal-400: #3E9688; --teal-500: #2D7D6F;
+      --teal-600: #1F6058; --teal-700: #134540;
+      --gold-50: #FDF5E0; --gold-100: #FAE6B0; --gold-200: #F5D07A;
+      --gold-300: #F0C96A; --gold-400: #E8B84B; --gold-500: #D4A236;
+      --gold-600: #B88420; --gold-700: #906410;
+      --rose-400: #E87070; --rose-500: #D4565A; --rose-600: #B83840;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Nunito', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --shadow-sm: 0 1px 3px rgba(28,10,0,.10), 0 1px 2px rgba(28,10,0,.06);
+      --shadow-md: 0 4px 6px rgba(28,10,0,.08), 0 2px 4px rgba(28,10,0,.05);
+      --shadow-lg: 0 10px 20px rgba(28,10,0,.10), 0 4px 8px rgba(28,10,0,.04);
+      --shadow-terra: 0 8px 24px rgba(198,93,43,.28);
+    }
+
+    /* ── Reset / Base ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--cream-100);
+      color: var(--mocha-900);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ── Layout ─────────────────────────────────────────────── */
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      min-height: 100vh;
+      background: var(--cream-50);
+      border-right: 1px solid var(--cream-300);
+      padding: 2rem 0;
+      position: fixed;
+      top: 0; left: 0;
+      overflow-y: auto;
+      z-index: 50;
+    }
+    .sidebar-logo {
+      padding: 0 1.5rem 1.5rem;
+      border-bottom: 1px solid var(--cream-300);
+      margin-bottom: 1.5rem;
+    }
+    .sidebar-logo-name {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--mocha-900);
+      letter-spacing: -0.03em;
+    }
+    .sidebar-logo-name span { color: var(--terra-500); }
+    .sidebar-logo-sub {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mocha-500);
+      margin-top: 2px;
+    }
+    .sidebar nav { padding: 0 1rem; }
+    .nav-group { margin-bottom: 1.5rem; }
+    .nav-group-label {
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mocha-400);
+      padding: 0 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.625rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--mocha-600);
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover { background: var(--cream-200); color: var(--mocha-900); }
+    .nav-link.active { background: var(--terra-100); color: var(--terra-600); }
+    .nav-link .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.5;
+      flex-shrink: 0;
+    }
+    .nav-link.active .dot { opacity: 1; }
+
+    /* Main */
+    .main {
+      margin-left: 240px;
+      flex: 1;
+      padding: 3rem 3.5rem;
+      max-width: 1100px;
+    }
+
+    /* ── Section headers ────────────────────────────────────── */
+    .section { margin-bottom: 5rem; }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--cream-300);
+    }
+    .section-number {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--terra-400);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: var(--mocha-900);
+      letter-spacing: -0.02em;
+    }
+    .section-desc {
+      font-size: 0.875rem;
+      color: var(--mocha-500);
+      margin-left: auto;
+      max-width: 300px;
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    /* ── Page hero ──────────────────────────────────────────── */
+    .hero {
+      margin-bottom: 4rem;
+      padding: 3rem 3.5rem;
+      background: var(--mocha-900);
+      border-radius: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -40px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(198,93,43,.4) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 80px;
+      width: 250px; height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,162,54,.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terra-400);
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      color: var(--cream-100);
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--terra-300);
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--mocha-400);
+      max-width: 520px;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(250,240,230,.08);
+      border: 1px solid rgba(250,240,230,.15);
+      color: var(--cream-300);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+    }
+    .hero-badge-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--terra-400);
+    }
+
+    /* ── Color swatches ─────────────────────────────────────── */
+    .palette-group { margin-bottom: 2rem; }
+    .palette-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mocha-500);
+      margin-bottom: 0.75rem;
+    }
+    .palette-row {
+      display: flex;
+      gap: 4px;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .swatch {
+      flex: 1;
+      min-width: 0;
+      aspect-ratio: 1 / 1.4;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0.5rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, flex 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .swatch:hover { flex: 1.6; }
+    .swatch-label {
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .swatch:hover .swatch-label { opacity: 1; }
+    .swatch-value {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .swatch:hover .swatch-value { opacity: 1; }
+
+    .semantic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+    .semantic-card {
+      background: var(--surface, #fff);
+      border: 1px solid var(--cream-200);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .semantic-preview {
+      height: 56px;
+      width: 100%;
+    }
+    .semantic-info {
+      padding: 0.625rem 0.75rem;
+    }
+    .semantic-name {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--mocha-800);
+      margin-bottom: 1px;
+    }
+    .semantic-token {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--mocha-500);
+    }
+
+    /* ── Typography ─────────────────────────────────────────── */
+    .type-specimen { margin-bottom: 3rem; }
+    .type-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .type-tag {
+      background: var(--cream-200);
+      color: var(--mocha-600);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 500;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.25rem;
+    }
+    .type-info {
+      font-size: 0.7rem;
+      color: var(--mocha-400);
+    }
+    .type-scale {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+    .type-scale-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      padding: 0.75rem 1rem;
+      background: var(--cream-50);
+      border-radius: 0.625rem;
+      border: 1px solid var(--cream-200);
+    }
+    .type-scale-code {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--mocha-400);
+      min-width: 80px;
+      flex-shrink: 0;
+    }
+    .type-scale-sample { color: var(--mocha-900); flex: 1; }
+    .type-scale-meta {
+      font-size: 0.65rem;
+      color: var(--mocha-400);
+      font-family: var(--font-mono);
+      text-align: right;
+    }
+
+    /* ── Spacing ────────────────────────────────────────────── */
+    .spacing-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .space-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .space-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--mocha-500);
+      min-width: 70px;
+    }
+    .space-bar {
+      height: 20px;
+      background: linear-gradient(90deg, var(--terra-400), var(--terra-200));
+      border-radius: 0.25rem;
+      min-width: 4px;
+    }
+    .space-value {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--mocha-400);
+    }
+
+    /* ── Radius ─────────────────────────────────────────────── */
+    .radius-grid {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .radius-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .radius-box {
+      width: 80px;
+      height: 80px;
+      background: var(--terra-400);
+    }
+    .radius-info { text-align: center; }
+    .radius-name {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--mocha-700);
+      display: block;
+    }
+    .radius-val {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--mocha-400);
+    }
+
+    /* ── Shadows ────────────────────────────────────────────── */
+    .shadows-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1.5rem;
+    }
+    .shadow-card {
+      background: var(--cream-50);
+      border-radius: 1rem;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .shadow-preview {
+      width: 64px;
+      height: 64px;
+      border-radius: 0.75rem;
+      background: white;
+    }
+    .shadow-name {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--mocha-600);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* ── Motion ─────────────────────────────────────────────── */
+    .motion-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .motion-card {
+      background: white;
+      border: 1px solid var(--cream-200);
+      border-radius: 0.875rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .motion-bar-track {
+      height: 6px;
+      background: var(--cream-200);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin: 0.75rem 0;
+      position: relative;
+    }
+    .motion-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--terra-500);
+      border-radius: 9999px;
+      transition: width linear;
+    }
+    .motion-card:hover .motion-bar { width: 100%; }
+    .motion-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--mocha-700);
+    }
+    .motion-val {
+      font-size: 0.6rem;
+      color: var(--mocha-400);
+    }
+
+    /* ── Components ─────────────────────────────────────────── */
+    .comp-block {
+      margin-bottom: 3rem;
+    }
+    .comp-block-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mocha-500);
+      margin-bottom: 1.25rem;
+    }
+    .comp-demo {
+      background: white;
+      border: 1px solid var(--cream-200);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .comp-demo-flex {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .comp-code {
+      background: var(--mocha-950);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      margin-top: 0.75rem;
+      overflow-x: auto;
+    }
+    .comp-code pre {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.7;
+      color: var(--cream-300);
+    }
+    .comp-code .kw { color: var(--terra-300); }
+    .comp-code .prop { color: var(--gold-300); }
+    .comp-code .str { color: var(--sage-300); }
+    .comp-code .comment { color: var(--mocha-500); font-style: italic; }
+
+    /* ── Button components ──────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+      border: 2px solid transparent;
+      outline: none;
+      white-space: nowrap;
+    }
+    .btn:focus-visible {
+      box-shadow: 0 0 0 3px rgba(198,93,43,.35);
+    }
+    /* Sizes */
+    .btn-sm  { font-size: 0.8rem;  padding: 0.4rem 1rem;   gap: 0.375rem; }
+    .btn-md  { font-size: 0.875rem; padding: 0.6rem 1.25rem; }
+    .btn-lg  { font-size: 1rem;    padding: 0.75rem 1.75rem; }
+    .btn-xl  { font-size: 1.125rem; padding: 0.875rem 2.25rem; }
+    /* Variants */
+    .btn-primary {
+      background: var(--mocha-900);
+      color: var(--cream-100);
+    }
+    .btn-primary:hover {
+      background: var(--mocha-800);
+      box-shadow: 0 6px 20px rgba(28,10,0,.22);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-accent {
+      background: var(--terra-500);
+      color: white;
+      box-shadow: var(--shadow-terra);
+    }
+    .btn-accent:hover {
+      background: var(--terra-600);
+      box-shadow: 0 12px 30px rgba(198,93,43,.38);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--mocha-800);
+      border-color: var(--cream-300);
+    }
+    .btn-outline:hover {
+      background: var(--cream-100);
+      border-color: var(--cream-400);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--terra-600);
+    }
+    .btn-ghost:hover { background: var(--terra-50); }
+    .btn-inverse {
+      background: white;
+      color: var(--mocha-900);
+    }
+    .btn-inverse:hover {
+      background: var(--cream-100);
+      transform: translateY(-1px);
+    }
+    /* Icon inside button */
+    .btn-icon {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--terra-500);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.55rem;
+      flex-shrink: 0;
+    }
+    .btn-primary .btn-icon { background: var(--terra-400); }
+
+    /* ── Input ──────────────────────────────────────────────── */
+    .input-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .input-icon {
+      position: absolute;
+      left: 1rem;
+      color: var(--mocha-400);
+      pointer-events: none;
+      font-size: 0.9rem;
+    }
+    .input {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--mocha-900);
+      background: white;
+      border: 1.5px solid var(--cream-300);
+      border-radius: 9999px;
+      padding: 0.625rem 1.25rem 0.625rem 2.75rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      width: 260px;
+    }
+    .input::placeholder { color: var(--mocha-400); font-weight: 400; }
+    .input:focus {
+      border-color: var(--terra-400);
+      box-shadow: 0 0 0 3px rgba(198,93,43,.15);
+    }
+    .input-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--mocha-700);
+      margin-bottom: 0.4rem;
+    }
+    .input-std {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--mocha-900);
+      background: white;
+      border: 1.5px solid var(--cream-300);
+      border-radius: 0.625rem;
+      padding: 0.625rem 0.875rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      width: 100%;
+    }
+    .input-std:focus {
+      border-color: var(--terra-400);
+      box-shadow: 0 0 0 3px rgba(198,93,43,.12);
+    }
+    .input-std::placeholder { color: var(--mocha-400); }
+    .input-hint {
+      font-size: 0.7rem;
+      color: var(--mocha-400);
+      margin-top: 0.3rem;
+    }
+    .input-error { border-color: var(--rose-500) !important; }
+    .input-error:focus { box-shadow: 0 0 0 3px rgba(212,86,90,.15) !important; }
+    .error-msg {
+      font-size: 0.7rem;
+      color: var(--rose-500);
+      margin-top: 0.3rem;
+    }
+
+    /* ── Category Badge ─────────────────────────────────────── */
+    .cat-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    .cat-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 4px 12px rgba(28,10,0,.12);
+    }
+    .cat-badge:hover .cat-icon { transform: scale(1.12) translateY(-2px); }
+    .cat-name {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mocha-700);
+    }
+    .cat-sage  { background: var(--sage-500); }
+    .cat-teal  { background: var(--teal-500); }
+    .cat-terra { background: var(--terra-400); }
+    .cat-gold  { background: var(--gold-500); }
+    .cat-rose  { background: var(--rose-500); }
+    .cat-mocha { background: var(--mocha-700); }
+
+    /* ── Product Card ───────────────────────────────────────── */
+    .product-card {
+      background: white;
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-md);
+      width: 180px;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .product-img-wrap {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      overflow: hidden;
+    }
+    .product-title {
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--mocha-900);
+      line-height: 1.2;
+    }
+    .product-price {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--terra-500);
+    }
+
+    /* ── Navbar component ───────────────────────────────────── */
+    .demo-nav {
+      background: var(--cream-100);
+      border-radius: 1rem;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      border: 1px solid var(--cream-200);
+    }
+    .demo-nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: var(--mocha-900);
+      letter-spacing: -0.02em;
+    }
+    .demo-nav-logo span { color: var(--terra-500); }
+    .demo-nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex: 1;
+      justify-content: center;
+    }
+    .demo-nav-links a {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--mocha-600);
+      transition: color 0.15s;
+    }
+    .demo-nav-links a:hover { color: var(--mocha-900); }
+    .demo-nav-search {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      border: 1px solid var(--cream-300);
+      border-radius: 9999px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      color: var(--mocha-400);
+      font-family: var(--font-sans);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ── Toast / Alert ──────────────────────────────────────── */
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+      padding: 1rem 1.25rem;
+      border-radius: 0.875rem;
+      border-left: 3px solid;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    .alert-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+    .alert-body { flex: 1; }
+    .alert-title { font-weight: 700; margin-bottom: 1px; }
+    .alert-success { background: var(--sage-50); border-color: var(--sage-500); color: var(--sage-700); }
+    .alert-warning { background: var(--gold-50); border-color: var(--gold-500); color: var(--gold-700); }
+    .alert-error   { background: #FFF0F0;        border-color: var(--rose-500); color: var(--rose-600); }
+    .alert-info    { background: var(--teal-50);  border-color: var(--teal-500); color: var(--teal-600); }
+
+    /* ── Badge / Tag ────────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .badge-dot { width: 5px; height: 5px; border-radius: 50%; }
+    .badge-terra   { background: var(--terra-100);  color: var(--terra-700); }
+    .badge-terra   .badge-dot { background: var(--terra-500); }
+    .badge-sage    { background: var(--sage-100);   color: var(--sage-700); }
+    .badge-sage    .badge-dot { background: var(--sage-500); }
+    .badge-teal    { background: var(--teal-50);    color: var(--teal-600); }
+    .badge-teal    .badge-dot { background: var(--teal-500); }
+    .badge-gold    { background: var(--gold-100);   color: var(--gold-700); }
+    .badge-gold    .badge-dot { background: var(--gold-500); }
+    .badge-mocha   { background: var(--mocha-100);  color: var(--mocha-700); }
+    .badge-mocha   .badge-dot { background: var(--mocha-500); }
+
+    /* ── Divider ────────────────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--cream-300);
+      margin: 2rem 0;
+    }
+
+    /* ── Tooltip hint ───────────────────────────────────────── */
+    .copy-hint {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--mocha-900);
+      color: var(--cream-100);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .copy-hint.show { opacity: 1; transform: translateY(0); }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .sidebar { width: 200px; }
+      .main { margin-left: 200px; padding: 2rem; }
+    }
+    @media (max-width: 640px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 1.5rem 1rem; }
+      .hero { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Sidebar ──────────────────────────────────────────────── -->
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-name"><span>O</span>nea.</div>
+      <div class="sidebar-logo-sub">Design System v1.0</div>
+    </div>
+    <nav>
+      <div class="nav-group">
+        <div class="nav-group-label">Fondations</div>
+        <a href="#colors"     class="nav-link"><span class="dot"></span>Couleurs</a>
+        <a href="#typography" class="nav-link"><span class="dot"></span>Typographie</a>
+        <a href="#spacing"    class="nav-link"><span class="dot"></span>Espacement</a>
+        <a href="#radius"     class="nav-link"><span class="dot"></span>Rayons</a>
+        <a href="#shadows"    class="nav-link"><span class="dot"></span>Ombres</a>
+        <a href="#motion"     class="nav-link"><span class="dot"></span>Mouvement</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Composants</div>
+        <a href="#buttons"    class="nav-link"><span class="dot"></span>Boutons</a>
+        <a href="#inputs"     class="nav-link"><span class="dot"></span>Champs</a>
+        <a href="#badges"     class="nav-link"><span class="dot"></span>Badges & Tags</a>
+        <a href="#categories" class="nav-link"><span class="dot"></span>Catégories</a>
+        <a href="#cards"      class="nav-link"><span class="dot"></span>Cartes Produit</a>
+        <a href="#navigation" class="nav-link"><span class="dot"></span>Navigation</a>
+        <a href="#alerts"     class="nav-link"><span class="dot"></span>Alertes</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Ressources</div>
+        <a href="#tokens-ref" class="nav-link"><span class="dot"></span>Référence Tokens</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ── Main ─────────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-eyebrow">Design System — Onea.</div>
+      <h1 class="hero-title">Saveur,<br/><em>Cohérence</em> &amp; Code</h1>
+      <p class="hero-sub">Un système de conception artisanal pour une expérience café mémorable. Chaque token, chaque composant est pensé pour refléter la chaleur et l'authenticité de la marque Onea.</p>
+      <div class="hero-meta">
+        <span class="hero-badge"><span class="hero-badge-dot"></span>Next.js 16</span>
+        <span class="hero-badge"><span class="hero-badge-dot"></span>React 19</span>
+        <span class="hero-badge"><span class="hero-badge-dot"></span>Tailwind CSS v4</span>
+        <span class="hero-badge"><span class="hero-badge-dot"></span>TypeScript 5</span>
+      </div>
+    </header>
+
+    <!-- ── 01. COULEURS ─────────────────────────────────────── -->
+    <section class="section" id="colors">
+      <div class="section-header">
+        <span class="section-number">01</span>
+        <h2 class="section-title">Couleurs</h2>
+        <p class="section-desc">Palette inspirée des tons caramel, moka et épices. Cliquez sur un swatch pour copier la valeur hex.</p>
+      </div>
+
+      <!-- Primitives -->
+      <div class="palette-group">
+        <div class="palette-group-label">Crème — Arrière-plans</div>
+        <div class="palette-row" style="border-radius:1rem;overflow:hidden;">
+          <div class="swatch" style="background:#FDFAF6;color:#5C3320;" onclick="copyColor('#FDFAF6')"><span class="swatch-label">50</span><span class="swatch-value">#FDFAF6</span></div>
+          <div class="swatch" style="background:#FAF0E6;color:#5C3320;" onclick="copyColor('#FAF0E6')"><span class="swatch-label">100</span><span class="swatch-value">#FAF0E6</span></div>
+          <div class="swatch" style="background:#F0DCC8;color:#5C3320;" onclick="copyColor('#F0DCC8')"><span class="swatch-label">200</span><span class="swatch-value">#F0DCC8</span></div>
+          <div class="swatch" style="background:#E5C9AA;color:#3D1F10;" onclick="copyColor('#E5C9AA')"><span class="swatch-label">300</span><span class="swatch-value">#E5C9AA</span></div>
+          <div class="swatch" style="background:#D4AA82;color:#3D1F10;" onclick="copyColor('#D4AA82')"><span class="swatch-label">400</span><span class="swatch-value">#D4AA82</span></div>
+          <div class="swatch" style="background:#C2895A;color:#fff;" onclick="copyColor('#C2895A')"><span class="swatch-label">500</span><span class="swatch-value">#C2895A</span></div>
+        </div>
+      </div>
+
+      <div class="palette-group">
+        <div class="palette-group-label">Moka — Texte & Structure</div>
+        <div class="palette-row" style="border-radius:1rem;overflow:hidden;">
+          <div class="swatch" style="background:#FDF5EE;color:#5C3320;" onclick="copyColor('#FDF5EE')"><span class="swatch-label">50</span><span class="swatch-value">#FDF5EE</span></div>
+          <div class="swatch" style="background:#F5E6D3;color:#5C3320;" onclick="copyColor('#F5E6D3')"><span class="swatch-label">100</span><span class="swatch-value">#F5E6D3</span></div>
+          <div class="swatch" style="background:#E8CDB5;color:#3D1F10;" onclick="copyColor('#E8CDB5')"><span class="swatch-label">200</span><span class="swatch-value">#E8CDB5</span></div>
+          <div class="swatch" style="background:#D4AA8A;color:#3D1F10;" onclick="copyColor('#D4AA8A')"><span class="swatch-label">300</span><span class="swatch-value">#D4AA8A</span></div>
+          <div class="swatch" style="background:#B88460;color:#fff;" onclick="copyColor('#B88460')"><span class="swatch-label">400</span><span class="swatch-value">#B88460</span></div>
+          <div class="swatch" style="background:#9A6040;color:#fff;" onclick="copyColor('#9A6040')"><span class="swatch-label">500</span><span class="swatch-value">#9A6040</span></div>
+          <div class="swatch" style="background:#7D4428;color:#fff;" onclick="copyColor('#7D4428')"><span class="swatch-label">600</span><span class="swatch-value">#7D4428</span></div>
+          <div class="swatch" style="background:#5C3320;color:#fff;" onclick="copyColor('#5C3320')"><span class="swatch-label">700</span><span class="swatch-value">#5C3320</span></div>
+          <div class="swatch" style="background:#3D1F10;color:#FAF0E6;" onclick="copyColor('#3D1F10')"><span class="swatch-label">800</span><span class="swatch-value">#3D1F10</span></div>
+          <div class="swatch" style="background:#1C0A00;color:#FAF0E6;" onclick="copyColor('#1C0A00')"><span class="swatch-label">900</span><span class="swatch-value">#1C0A00</span></div>
+          <div class="swatch" style="background:#0D0400;color:#FAF0E6;" onclick="copyColor('#0D0400')"><span class="swatch-label">950</span><span class="swatch-value">#0D0400</span></div>
+        </div>
+      </div>
+
+      <div class="palette-group">
+        <div class="palette-group-label">Terre Cuite — Accent Principal</div>
+        <div class="palette-row" style="border-radius:1rem;overflow:hidden;">
+          <div class="swatch" style="background:#FFF2ED;color:#5C3320;" onclick="copyColor('#FFF2ED')"><span class="swatch-label">50</span><span class="swatch-value">#FFF2ED</span></div>
+          <div class="swatch" style="background:#FFE0CC;color:#5C3320;" onclick="copyColor('#FFE0CC')"><span class="swatch-label">100</span><span class="swatch-value">#FFE0CC</span></div>
+          <div class="swatch" style="background:#FFC299;color:#5C3320;" onclick="copyColor('#FFC299')"><span class="swatch-label">200</span><span class="swatch-value">#FFC299</span></div>
+          <div class="swatch" style="background:#FF9D66;color:#fff;" onclick="copyColor('#FF9D66')"><span class="swatch-label">300</span><span class="swatch-value">#FF9D66</span></div>
+          <div class="swatch" style="background:#E87A42;color:#fff;" onclick="copyColor('#E87A42')"><span class="swatch-label">400</span><span class="swatch-value">#E87A42</span></div>
+          <div class="swatch" style="background:#C65D2B;color:#fff;" onclick="copyColor('#C65D2B')"><span class="swatch-label">500 ★</span><span class="swatch-value">#C65D2B</span></div>
+          <div class="swatch" style="background:#A84620;color:#fff;" onclick="copyColor('#A84620')"><span class="swatch-label">600</span><span class="swatch-value">#A84620</span></div>
+          <div class="swatch" style="background:#8A3318;color:#fff;" onclick="copyColor('#8A3318')"><span class="swatch-label">700</span><span class="swatch-value">#8A3318</span></div>
+          <div class="swatch" style="background:#6B2010;color:#FAF0E6;" onclick="copyColor('#6B2010')"><span class="swatch-label">800</span><span class="swatch-value">#6B2010</span></div>
+          <div class="swatch" style="background:#4D1008;color:#FAF0E6;" onclick="copyColor('#4D1008')"><span class="swatch-label">900</span><span class="swatch-value">#4D1008</span></div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:2rem;">
+        <div>
+          <div class="palette-group-label" style="margin-bottom:.5rem;">Sauge (Coffee)</div>
+          <div class="palette-row" style="border-radius:.75rem;overflow:hidden;">
+            <div class="swatch" style="background:#F0F5EB;color:#325221;" onclick="copyColor('#F0F5EB')"><span class="swatch-label">50</span></div>
+            <div class="swatch" style="background:#DCEBD0;color:#325221;" onclick="copyColor('#DCEBD0')"><span class="swatch-label">100</span></div>
+            <div class="swatch" style="background:#93C07A;color:#fff;" onclick="copyColor('#93C07A')"><span class="swatch-label">300</span></div>
+            <div class="swatch" style="background:#5A8A3D;color:#fff;" onclick="copyColor('#5A8A3D')"><span class="swatch-label">500 ★</span><span class="swatch-value">#5A8A3D</span></div>
+            <div class="swatch" style="background:#213716;color:#fff;" onclick="copyColor('#213716')"><span class="swatch-label">800</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="palette-group-label" style="margin-bottom:.5rem;">Sarcelle (Drinks)</div>
+          <div class="palette-row" style="border-radius:.75rem;overflow:hidden;">
+            <div class="swatch" style="background:#E0F0EE;color:#134540;" onclick="copyColor('#E0F0EE')"><span class="swatch-label">50</span></div>
+            <div class="swatch" style="background:#80C0B8;color:#fff;" onclick="copyColor('#80C0B8')"><span class="swatch-label">200</span></div>
+            <div class="swatch" style="background:#3E9688;color:#fff;" onclick="copyColor('#3E9688')"><span class="swatch-label">400</span></div>
+            <div class="swatch" style="background:#2D7D6F;color:#fff;" onclick="copyColor('#2D7D6F')"><span class="swatch-label">500 ★</span><span class="swatch-value">#2D7D6F</span></div>
+            <div class="swatch" style="background:#082D2A;color:#fff;" onclick="copyColor('#082D2A')"><span class="swatch-label">800</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="palette-group-label" style="margin-bottom:.5rem;">Or (Tea / Prix)</div>
+          <div class="palette-row" style="border-radius:.75rem;overflow:hidden;">
+            <div class="swatch" style="background:#FDF5E0;color:#6B4608;" onclick="copyColor('#FDF5E0')"><span class="swatch-label">50</span></div>
+            <div class="swatch" style="background:#F5D07A;color:#6B4608;" onclick="copyColor('#F5D07A')"><span class="swatch-label">200</span></div>
+            <div class="swatch" style="background:#E8B84B;color:#fff;" onclick="copyColor('#E8B84B')"><span class="swatch-label">400</span></div>
+            <div class="swatch" style="background:#D4A236;color:#fff;" onclick="copyColor('#D4A236')"><span class="swatch-label">500 ★</span><span class="swatch-value">#D4A236</span></div>
+            <div class="swatch" style="background:#6B4608;color:#fff;" onclick="copyColor('#6B4608')"><span class="swatch-label">800</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Semantic -->
+      <div class="palette-group-label">Couleurs sémantiques</div>
+      <div class="semantic-grid">
+        <div class="semantic-card">
+          <div class="semantic-preview" style="background:#FAF0E6;"></div>
+          <div class="semantic-info">
+            <div class="semantic-name">bg-base</div>
+            <div class="semantic-token">--color-bg-base</div>
+          </div>
+        </div>
+        <div class="semantic-card">
+          <div class="semantic-preview" style="background:#FFFFFF;border-bottom:1px solid #E5C9AA;"></div>
+          <div class="semantic-info">
+            <div class="semantic-name">bg-surface</div>
+            <div class="semantic-token">--color-bg-surface</div>
+          </div>
+        </div>
+        <div class="semantic-card">
+          <div class="semantic-preview" style="background:#1C0A00;"></div>
+          <div class="semantic-info">
+            <div class="semantic-name">text-primary</div>
+            <div class="semantic-token">--color-text-primary</div>
+          </div>
+        </div>
+        <div class="semantic-card">
+          <div class="semantic-preview" style="background:#5C3320;"></div>
+          <div class="semantic-info">
+            <div class="semantic-name">text-secondary</div>
+            <div class="semantic-token">--color-text-secondary</div>
+          </div>
+        </div>
+        <div class="semantic-card">
+          <div class="semantic-preview" style="background:#C65D2B;"></div>
+          <div class="semantic-info">
+            <div class="semantic-name">accent</div>
+            <div class="semantic-token">--color-accent</div>
+          </div>
+        </div>
+        <div class="semantic-card">
+          <div class="semantic-preview" style="background:#5A8A3D;"></div>
+          <div class="semantic-info">
+            <div class="semantic-name">success</div>
+            <div class="semantic-token">--color-success</div>
+          </div>
+        </div>
+        <div class="semantic-card">
+          <div class="semantic-preview" style="background:#D4A236;"></div>
+          <div class="semantic-info">
+            <div class="semantic-name">warning</div>
+            <div class="semantic-token">--color-warning</div>
+          </div>
+        </div>
+        <div class="semantic-card">
+          <div class="semantic-preview" style="background:#D4565A;"></div>
+          <div class="semantic-info">
+            <div class="semantic-name">error</div>
+            <div class="semantic-token">--color-error</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 02. TYPOGRAPHIE ──────────────────────────────────── -->
+    <section class="section" id="typography">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <h2 class="section-title">Typographie</h2>
+        <p class="section-desc">Fraunces pour l'expression, Nunito pour la lisibilité. Deux âmes, une marque.</p>
+      </div>
+
+      <!-- Font families -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:2.5rem;">
+        <div class="comp-demo">
+          <div style="font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mocha-400);margin-bottom:.75rem;">Display / Titres</div>
+          <div style="font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--mocha-900);line-height:1.05;margin-bottom:.5rem;">Café<br/><em style="color:var(--terra-500);">Artisan</em></div>
+          <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--mocha-400);">Fraunces · Variable optical-size</div>
+        </div>
+        <div class="comp-demo">
+          <div style="font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mocha-400);margin-bottom:.75rem;">UI / Corps</div>
+          <div style="font-family:var(--font-sans);font-size:1rem;font-weight:400;color:var(--mocha-700);line-height:1.6;margin-bottom:.5rem;">Shake up your taste buds with a chocolate delight. Pure cocoa goodness in every sip.</div>
+          <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--mocha-400);">Nunito · Weight 300–900</div>
+        </div>
+        <div class="comp-demo">
+          <div style="font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mocha-400);margin-bottom:.75rem;">Mono / Code</div>
+          <div style="font-family:var(--font-mono);font-size:.8rem;color:var(--terra-600);line-height:1.7;margin-bottom:.5rem;">--terra-500: #C65D2B;<br/>--font-display: 'Fraunces';<br/>const price = 30.00;</div>
+          <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--mocha-400);">JetBrains Mono · Weight 400–500</div>
+        </div>
+      </div>
+
+      <!-- Display scale -->
+      <div class="type-specimen">
+        <div class="type-meta">
+          <span class="type-tag">font-display (Fraunces)</span>
+          <span class="type-info">Pour les titres, accroches et éléments de marque</span>
+        </div>
+        <div class="type-scale">
+          <div class="type-scale-row">
+            <span class="type-scale-code">--text-7xl</span>
+            <span class="type-scale-sample" style="font-family:var(--font-display);font-size:clamp(2rem,6vw,4.5rem);font-weight:800;letter-spacing:-0.04em;line-height:1;">When Life Gives You Lemons</span>
+            <span class="type-scale-meta">96px / 800 / −0.04em</span>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-code">--text-5xl</span>
+            <span class="type-scale-sample" style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,3.5rem);font-weight:700;letter-spacing:-0.03em;">Trade Them For Coffee</span>
+            <span class="type-scale-meta">60px / 700 / −0.03em</span>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-code">--text-3xl</span>
+            <span class="type-scale-sample" style="font-family:var(--font-display);font-size:2rem;font-weight:700;letter-spacing:-0.02em;">Nutella Mudslide</span>
+            <span class="type-scale-meta">36px / 700 / −0.02em</span>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-code">--text-2xl</span>
+            <span class="type-scale-sample" style="font-family:var(--font-display);font-size:1.6rem;font-weight:600;font-style:italic;color:var(--terra-500);">Caramel Frappuccino</span>
+            <span class="type-scale-meta">30px / 600 / italic</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sans scale -->
+      <div class="type-specimen">
+        <div class="type-meta">
+          <span class="type-tag">font-sans (Nunito)</span>
+          <span class="type-info">Pour le corps de texte, labels et éléments UI</span>
+        </div>
+        <div class="type-scale">
+          <div class="type-scale-row">
+            <span class="type-scale-code">--text-xl</span>
+            <span class="type-scale-sample" style="font-size:1.5rem;font-weight:800;">Headings & Section Titles</span>
+            <span class="type-scale-meta">24px / 800</span>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-code">--text-lg</span>
+            <span class="type-scale-sample" style="font-size:1.25rem;font-weight:700;">Menu Navigation Links</span>
+            <span class="type-scale-meta">20px / 700</span>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-code">--text-base</span>
+            <span class="type-scale-sample" style="font-size:1rem;font-weight:400;color:var(--mocha-700);">Shake up your taste buds with a chocolate delight. Pure cocoa goodness in every sip.</span>
+            <span class="type-scale-meta">16px / 400</span>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-code">--text-sm</span>
+            <span class="type-scale-sample" style="font-size:.875rem;font-weight:500;">Product description and secondary information</span>
+            <span class="type-scale-meta">14px / 500</span>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-code">--text-xs</span>
+            <span class="type-scale-sample" style="font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mocha-500);">Category Label</span>
+            <span class="type-scale-meta">12px / 700 / uppercase</span>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-code">--text-2xs</span>
+            <span class="type-scale-sample" style="font-size:.625rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mocha-400);">Overline / Eyebrow text</span>
+            <span class="type-scale-meta">10px / 800 / tracking 0.16em</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 03. ESPACEMENT ───────────────────────────────────── -->
+    <section class="section" id="spacing">
+      <div class="section-header">
+        <span class="section-number">03</span>
+        <h2 class="section-title">Espacement</h2>
+        <p class="section-desc">Échelle basée sur une unité de 4px. Cohérence garantie entre tous les composants.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+        <div class="spacing-grid">
+          <div class="space-row"><span class="space-label">--space-1 (4px)</span><div class="space-bar" style="width:4px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-2 (8px)</span><div class="space-bar" style="width:8px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-3 (12px)</span><div class="space-bar" style="width:12px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-4 (16px)</span><div class="space-bar" style="width:16px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-5 (20px)</span><div class="space-bar" style="width:20px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-6 (24px)</span><div class="space-bar" style="width:24px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-8 (32px)</span><div class="space-bar" style="width:32px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-10 (40px)</span><div class="space-bar" style="width:40px;"></div></div>
+        </div>
+        <div class="spacing-grid">
+          <div class="space-row"><span class="space-label">--space-12 (48px)</span><div class="space-bar" style="width:48px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-14 (56px)</span><div class="space-bar" style="width:56px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-16 (64px)</span><div class="space-bar" style="width:64px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-20 (80px)</span><div class="space-bar" style="width:80px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-24 (96px)</span><div class="space-bar" style="width:96px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-28 (112px)</span><div class="space-bar" style="width:112px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-32 (128px)</span><div class="space-bar" style="width:128px;"></div></div>
+          <div class="space-row"><span class="space-label">--space-40 (160px)</span><div class="space-bar" style="width:160px;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 04. RAYONS ──────────────────────────────────────── -->
+    <section class="section" id="radius">
+      <div class="section-header">
+        <span class="section-number">04</span>
+        <h2 class="section-title">Rayons de Bordure</h2>
+        <p class="section-desc">De l'anguleux au pleinement arrondi. Les cartes Onea favorisent les grand rayons (lg, xl, full).</p>
+      </div>
+      <div class="radius-grid">
+        <div class="radius-card"><div class="radius-box" style="border-radius:0;"></div><div class="radius-info"><span class="radius-name">none</span><span class="radius-val">0</span></div></div>
+        <div class="radius-card"><div class="radius-box" style="border-radius:.25rem;"></div><div class="radius-info"><span class="radius-name">sm</span><span class="radius-val">4px</span></div></div>
+        <div class="radius-card"><div class="radius-box" style="border-radius:.5rem;"></div><div class="radius-info"><span class="radius-name">base</span><span class="radius-val">8px</span></div></div>
+        <div class="radius-card"><div class="radius-box" style="border-radius:.75rem;"></div><div class="radius-info"><span class="radius-name">md</span><span class="radius-val">12px</span></div></div>
+        <div class="radius-card"><div class="radius-box" style="border-radius:1rem;"></div><div class="radius-info"><span class="radius-name">lg</span><span class="radius-val">16px</span></div></div>
+        <div class="radius-card"><div class="radius-box" style="border-radius:1.5rem;"></div><div class="radius-info"><span class="radius-name">xl</span><span class="radius-val">24px</span></div></div>
+        <div class="radius-card"><div class="radius-box" style="border-radius:2rem;"></div><div class="radius-info"><span class="radius-name">2xl</span><span class="radius-val">32px</span></div></div>
+        <div class="radius-card"><div class="radius-box" style="border-radius:3rem;"></div><div class="radius-info"><span class="radius-name">3xl</span><span class="radius-val">48px</span></div></div>
+        <div class="radius-card"><div class="radius-box" style="border-radius:9999px;"></div><div class="radius-info"><span class="radius-name">full</span><span class="radius-val">9999px</span></div></div>
+      </div>
+    </section>
+
+    <!-- ── 05. OMBRES ──────────────────────────────────────── -->
+    <section class="section" id="shadows">
+      <div class="section-header">
+        <span class="section-number">05</span>
+        <h2 class="section-title">Ombres &amp; Élévation</h2>
+        <p class="section-desc">Ombres chaudes teintées moka pour une élévation naturelle et cohérente.</p>
+      </div>
+      <div class="shadows-grid">
+        <div class="shadow-card"><div class="shadow-preview" style="box-shadow:0 1px 2px rgba(28,10,0,.06);"></div><div class="shadow-name">--shadow-xs</div></div>
+        <div class="shadow-card"><div class="shadow-preview" style="box-shadow:0 1px 3px rgba(28,10,0,.10),0 1px 2px rgba(28,10,0,.06);"></div><div class="shadow-name">--shadow-sm</div></div>
+        <div class="shadow-card"><div class="shadow-preview" style="box-shadow:0 4px 6px rgba(28,10,0,.08),0 2px 4px rgba(28,10,0,.05);"></div><div class="shadow-name">--shadow-md</div></div>
+        <div class="shadow-card"><div class="shadow-preview" style="box-shadow:0 10px 20px rgba(28,10,0,.10),0 4px 8px rgba(28,10,0,.04);"></div><div class="shadow-name">--shadow-lg</div></div>
+        <div class="shadow-card"><div class="shadow-preview" style="box-shadow:0 20px 30px rgba(28,10,0,.12),0 8px 12px rgba(28,10,0,.06);"></div><div class="shadow-name">--shadow-xl</div></div>
+        <div class="shadow-card"><div class="shadow-preview" style="box-shadow:0 30px 60px rgba(28,10,0,.18);"></div><div class="shadow-name">--shadow-2xl</div></div>
+        <div class="shadow-card"><div class="shadow-preview" style="box-shadow:inset 0 2px 4px rgba(28,10,0,.08);background:var(--cream-100);"></div><div class="shadow-name">--shadow-inner</div></div>
+        <div class="shadow-card"><div class="shadow-preview" style="box-shadow:0 8px 24px rgba(198,93,43,.28);background:var(--terra-500);border-radius:.75rem;"></div><div class="shadow-name">--shadow-terra</div></div>
+      </div>
+    </section>
+
+    <!-- ── 06. MOUVEMENT ───────────────────────────────────── -->
+    <section class="section" id="motion">
+      <div class="section-header">
+        <span class="section-number">06</span>
+        <h2 class="section-title">Mouvement</h2>
+        <p class="section-desc">Survolez chaque carte pour visualiser la durée et la courbe en action.</p>
+      </div>
+      <div style="margin-bottom:1.5rem;">
+        <div class="palette-group-label">Durées</div>
+        <div class="motion-grid">
+          <div class="motion-card"><span class="motion-label">--duration-fast</span><div class="motion-bar-track"><div class="motion-bar" style="transition-duration:150ms;"></div></div><span class="motion-val">150ms — micro-interactions</span></div>
+          <div class="motion-card"><span class="motion-label">--duration-base</span><div class="motion-bar-track"><div class="motion-bar" style="transition-duration:250ms;"></div></div><span class="motion-val">250ms — transitions UI</span></div>
+          <div class="motion-card"><span class="motion-label">--duration-slow</span><div class="motion-bar-track"><div class="motion-bar" style="transition-duration:400ms;"></div></div><span class="motion-val">400ms — entrée de page</span></div>
+          <div class="motion-card"><span class="motion-label">--duration-slower</span><div class="motion-bar-track"><div class="motion-bar" style="transition-duration:600ms;"></div></div><span class="motion-val">600ms — animations de hero</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="palette-group-label">Courbes d'accélération</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;">
+          <div class="comp-demo" style="text-align:center;">
+            <div style="width:40px;height:40px;background:var(--terra-500);border-radius:.5rem;margin:0 auto .75rem;transition:transform .4s cubic-bezier(0.4,0,0.2,1);" onmouseenter="this.style.transform='translateX(40px)'" onmouseleave="this.style.transform='translateX(0)'"></div>
+            <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--mocha-600);">ease-default</div>
+          </div>
+          <div class="comp-demo" style="text-align:center;">
+            <div style="width:40px;height:40px;background:var(--sage-500);border-radius:.5rem;margin:0 auto .75rem;transition:transform .4s cubic-bezier(0.34,1.56,0.64,1);" onmouseenter="this.style.transform='translateX(40px)'" onmouseleave="this.style.transform='translateX(0)'"></div>
+            <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--mocha-600);">ease-spring</div>
+          </div>
+          <div class="comp-demo" style="text-align:center;">
+            <div style="width:40px;height:40px;background:var(--teal-500);border-radius:.5rem;margin:0 auto .75rem;transition:transform .4s cubic-bezier(0.175,0.885,0.32,1.275);" onmouseenter="this.style.transform='translateX(40px)'" onmouseleave="this.style.transform='translateX(0)'"></div>
+            <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--mocha-600);">ease-bounce</div>
+          </div>
+          <div class="comp-demo" style="text-align:center;">
+            <div style="width:40px;height:40px;background:var(--gold-500);border-radius:.5rem;margin:0 auto .75rem;transition:transform .4s cubic-bezier(0,0,0.2,1);" onmouseenter="this.style.transform='translateX(40px)'" onmouseleave="this.style.transform='translateX(0)'"></div>
+            <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--mocha-600);">ease-out</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 07. BOUTONS ─────────────────────────────────────── -->
+    <section class="section" id="buttons">
+      <div class="section-header">
+        <span class="section-number">07</span>
+        <h2 class="section-title">Boutons</h2>
+        <p class="section-desc">Tous les boutons ont des états hover, active et focus-visible accessibles.</p>
+      </div>
+      <div class="comp-block">
+        <div class="comp-block-title">Variantes</div>
+        <div class="comp-demo">
+          <div class="comp-demo-flex">
+            <button class="btn btn-primary btn-lg">
+              <span class="btn-icon">▶</span>
+              Get Promo
+            </button>
+            <button class="btn btn-accent btn-lg">Commandez</button>
+            <button class="btn btn-outline btn-lg">Documentation</button>
+            <button class="btn btn-ghost btn-lg">En savoir plus</button>
+          </div>
+        </div>
+      </div>
+      <div class="comp-block">
+        <div class="comp-block-title">Tailles</div>
+        <div class="comp-demo">
+          <div class="comp-demo-flex" style="align-items:center;">
+            <button class="btn btn-accent btn-sm">Small</button>
+            <button class="btn btn-accent btn-md">Medium</button>
+            <button class="btn btn-accent btn-lg">Large</button>
+            <button class="btn btn-accent btn-xl">X-Large</button>
+          </div>
+        </div>
+      </div>
+      <div class="comp-block">
+        <div class="comp-block-title">Sur fond sombre</div>
+        <div class="comp-demo" style="background:var(--mocha-900);">
+          <div class="comp-demo-flex">
+            <button class="btn btn-inverse btn-lg">Deploy Now</button>
+            <button class="btn btn-accent btn-lg">
+              <span class="btn-icon" style="background:rgba(255,255,255,.2);">▶</span>
+              Watch Demo
+            </button>
+            <button class="btn btn-outline btn-lg" style="color:var(--cream-300);border-color:rgba(250,240,230,.2);">Learn More</button>
+          </div>
+        </div>
+      </div>
+      <div class="comp-code">
+        <pre><span class="comment">/* Bouton principal — Tailwind v4 */</span>
+&lt;<span class="kw">button</span> <span class="prop">className</span>=<span class="str">"inline-flex items-center gap-2 rounded-full
+  bg-mocha-900 text-cream-100 font-bold font-sans px-6 py-3
+  transition-all duration-[250ms] ease-[cubic-bezier(.4,0,.2,1)]
+  hover:bg-mocha-800 hover:-translate-y-px hover:shadow-lg
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terra-400"</span>&gt;
+  &lt;<span class="kw">span</span> <span class="prop">className</span>=<span class="str">"size-5 rounded-full bg-terra-400 grid place-items-center"</span>&gt;▶&lt;/<span class="kw">span</span>&gt;
+  Get Promo
+&lt;/<span class="kw">button</span>&gt;</pre>
+      </div>
+    </section>
+
+    <!-- ── 08. CHAMPS ──────────────────────────────────────── -->
+    <section class="section" id="inputs">
+      <div class="section-header">
+        <span class="section-number">08</span>
+        <h2 class="section-title">Champs de Saisie</h2>
+        <p class="section-desc">Bords arrondis, icônes intégrées, états d'erreur et d'aide visibles.</p>
+      </div>
+      <div class="comp-block">
+        <div class="comp-block-title">Recherche (pill)</div>
+        <div class="comp-demo">
+          <div class="input-wrap">
+            <span class="input-icon">🔍</span>
+            <input class="input" type="search" placeholder="Search..." />
+          </div>
+        </div>
+      </div>
+      <div class="comp-block">
+        <div class="comp-block-title">Champ standard avec label</div>
+        <div class="comp-demo" style="max-width:360px;">
+          <div style="display:flex;flex-direction:column;gap:1.25rem;">
+            <div>
+              <label class="input-label" for="inp-name">Votre prénom</label>
+              <input class="input-std" id="inp-name" type="text" placeholder="Ex : Aminata" />
+              <div class="input-hint">Entrez votre prénom tel qu'il apparaîtra sur la commande.</div>
+            </div>
+            <div>
+              <label class="input-label" for="inp-err">Email</label>
+              <input class="input-std input-error" id="inp-err" type="email" value="invalid@" />
+              <div class="error-msg">Adresse email invalide.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 09. BADGES & TAGS ───────────────────────────────── -->
+    <section class="section" id="badges">
+      <div class="section-header">
+        <span class="section-number">09</span>
+        <h2 class="section-title">Badges &amp; Tags</h2>
+        <p class="section-desc">Indicateurs de statut, étiquettes de catégorie et mises en valeur.</p>
+      </div>
+      <div class="comp-demo">
+        <div class="comp-demo-flex" style="flex-wrap:wrap;">
+          <span class="badge badge-terra"><span class="badge-dot"></span>Promo</span>
+          <span class="badge badge-sage"><span class="badge-dot"></span>Bio</span>
+          <span class="badge badge-teal"><span class="badge-dot"></span>Nouveau</span>
+          <span class="badge badge-gold"><span class="badge-dot"></span>Populaire</span>
+          <span class="badge badge-mocha"><span class="badge-dot"></span>Artisanal</span>
+          <span class="badge" style="background:var(--rose-500);color:white;">Rupture</span>
+          <span class="badge" style="background:var(--cream-200);color:var(--mocha-600);border:1px solid var(--cream-300);">Coffee</span>
+          <span class="badge" style="background:var(--cream-200);color:var(--mocha-600);border:1px solid var(--cream-300);">Tea</span>
+          <span class="badge" style="background:var(--cream-200);color:var(--mocha-600);border:1px solid var(--cream-300);">Bakery</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 10. CATÉGORIES ──────────────────────────────────── -->
+    <section class="section" id="categories">
+      <div class="section-header">
+        <span class="section-number">10</span>
+        <h2 class="section-title">Badges Catégorie</h2>
+        <p class="section-desc">Icônes circulaires colorées pour la navigation par type de boisson.</p>
+      </div>
+      <div class="comp-demo">
+        <div class="comp-demo-flex" style="gap:2rem;justify-content:center;padding:1rem;">
+          <div class="cat-badge"><div class="cat-icon cat-sage">☕</div><span class="cat-name">Coffee</span></div>
+          <div class="cat-badge"><div class="cat-icon cat-teal">🥤</div><span class="cat-name">Drinks</span></div>
+          <div class="cat-badge"><div class="cat-icon cat-terra">🍵</div><span class="cat-name">Tea</span></div>
+          <div class="cat-badge"><div class="cat-icon cat-gold">🧁</div><span class="cat-name">Bakery</span></div>
+          <div class="cat-badge"><div class="cat-icon cat-rose">🍰</div><span class="cat-name">Desserts</span></div>
+          <div class="cat-badge"><div class="cat-icon cat-mocha">🍫</div><span class="cat-name">Chocolate</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 11. CARTES PRODUIT ───────────────────────────────── -->
+    <section class="section" id="cards">
+      <div class="section-header">
+        <span class="section-number">11</span>
+        <h2 class="section-title">Cartes Produit</h2>
+        <p class="section-desc">Image circulaire sur fond coloré, nom et prix terracotta. Effet de lévitation au survol.</p>
+      </div>
+      <div class="comp-demo">
+        <div class="comp-demo-flex" style="justify-content:center;gap:1.5rem;flex-wrap:wrap;">
+          <div class="product-card">
+            <div class="product-img-wrap" style="background:var(--terra-300);">🥤</div>
+            <div class="product-title">Nutella<br/>Mudslide</div>
+            <div class="product-price">$30.00</div>
+          </div>
+          <div class="product-card">
+            <div class="product-img-wrap" style="background:var(--gold-400);">☕</div>
+            <div class="product-title">Caramel<br/>Frappuccino</div>
+            <div class="product-price">$40.00</div>
+          </div>
+          <div class="product-card">
+            <div class="product-img-wrap" style="background:var(--mocha-300);">🫖</div>
+            <div class="product-title">Hot<br/>Chocolate</div>
+            <div class="product-price">$35.00</div>
+          </div>
+          <div class="product-card">
+            <div class="product-img-wrap" style="background:var(--teal-300);">🍵</div>
+            <div class="product-title">Matcha<br/>Latte</div>
+            <div class="product-price">$28.00</div>
+          </div>
+        </div>
+      </div>
+      <div class="comp-code">
+        <pre><span class="comment">/* ProductCard.tsx */</span>
+<span class="kw">export function</span> <span class="prop">ProductCard</span>({ title, price, emoji, bgColor }: Props) {
+  <span class="kw">return</span> (
+    &lt;<span class="kw">div</span> <span class="prop">className</span>=<span class="str">"bg-white rounded-[20px] p-5 flex flex-col gap-3 shadow-md
+      w-44 cursor-pointer transition-all duration-[250ms] ease-spring
+      hover:-translate-y-1.5 hover:shadow-lg"</span>&gt;
+      &lt;<span class="kw">div</span> <span class="prop">className</span>=<span class="str">"w-full aspect-square rounded-full grid place-items-center text-5xl"</span>
+           <span class="prop">style</span>={{ background: bgColor }}&gt;
+        {emoji}
+      &lt;/<span class="kw">div</span>&gt;
+      &lt;<span class="kw">h3</span> <span class="prop">className</span>=<span class="str">"font-extrabold text-sm leading-tight text-mocha-900"</span>&gt;{title}&lt;/<span class="kw">h3</span>&gt;
+      &lt;<span class="kw">p</span>  <span class="prop">className</span>=<span class="str">"font-bold text-sm text-terra-500"</span>&gt;{price}&lt;/<span class="kw">p</span>&gt;
+    &lt;/<span class="kw">div</span>&gt;
+  )
+}</pre>
+      </div>
+    </section>
+
+    <!-- ── 12. NAVIGATION ──────────────────────────────────── -->
+    <section class="section" id="navigation">
+      <div class="section-header">
+        <span class="section-number">12</span>
+        <h2 class="section-title">Navigation</h2>
+        <p class="section-desc">Barre de navigation transparente sur fond crème avec recherche en capsule.</p>
+      </div>
+      <div class="comp-demo" style="padding:1.5rem;">
+        <nav class="demo-nav">
+          <div class="demo-nav-logo">
+            <span>O</span>nea<span style="color:var(--terra-500);">.</span>
+          </div>
+          <ul class="demo-nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Vendor</a></li>
+            <li><a href="#">Pages</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+          <div class="demo-nav-search">
+            <span>🔍</span>
+            <span>Search</span>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ── 13. ALERTES ─────────────────────────────────────── -->
+    <section class="section" id="alerts">
+      <div class="section-header">
+        <span class="section-number">13</span>
+        <h2 class="section-title">Alertes &amp; Notifications</h2>
+        <p class="section-desc">Retours contextuels avec couleurs sémantiques et icônes d'état.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.75rem;">
+        <div class="alert alert-success">
+          <span class="alert-icon">✓</span>
+          <div class="alert-body">
+            <div class="alert-title">Commande confirmée !</div>
+            Votre Nutella Mudslide sera prêt dans 5 minutes. Bon appétit !
+          </div>
+        </div>
+        <div class="alert alert-warning">
+          <span class="alert-icon">⚠</span>
+          <div class="alert-body">
+            <div class="alert-title">Stock limité</div>
+            Il ne reste que 3 Caramel Frappuccino disponibles aujourd'hui.
+          </div>
+        </div>
+        <div class="alert alert-error">
+          <span class="alert-icon">✕</span>
+          <div class="alert-body">
+            <div class="alert-title">Paiement refusé</div>
+            Votre carte bancaire n'a pas pu être débitée. Vérifiez vos informations.
+          </div>
+        </div>
+        <div class="alert alert-info">
+          <span class="alert-icon">ℹ</span>
+          <div class="alert-body">
+            <div class="alert-title">Nouvelle promo disponible</div>
+            Profitez de -20% sur toute la gamme Tea jusqu'au dimanche.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 14. RÉFÉRENCE TOKENS ─────────────────────────────── -->
+    <section class="section" id="tokens-ref">
+      <div class="section-header">
+        <span class="section-number">14</span>
+        <h2 class="section-title">Référence des Tokens</h2>
+        <p class="section-desc">Table de correspondance pour développeurs. Tous les tokens définis dans tokens.css.</p>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:.75rem;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--cream-300);">
+              <th style="text-align:left;padding:.75rem 1rem;font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mocha-500);">Token</th>
+              <th style="text-align:left;padding:.75rem 1rem;font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mocha-500);">Valeur</th>
+              <th style="text-align:left;padding:.75rem 1rem;font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mocha-500);">Utilisation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:var(--cream-50);"><td colspan="3" style="padding:.5rem 1rem;font-size:.6rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--terra-500);">Couleurs sémantiques</td></tr>
+            <tr style="border-bottom:1px solid var(--cream-200);">
+              <td style="padding:.6rem 1rem;"><code style="font-family:var(--font-mono);font-size:.7rem;color:var(--terra-600);">--color-bg-base</code></td>
+              <td style="padding:.6rem 1rem;"><span style="display:inline-flex;align-items:center;gap:.5rem;"><span style="width:16px;height:16px;border-radius:3px;background:#FAF0E6;border:1px solid var(--cream-300);flex-shrink:0;"></span><code style="font-family:var(--font-mono);color:var(--mocha-600);">#FAF0E6</code></span></td>
+              <td style="padding:.6rem 1rem;color:var(--mocha-500);">Fond principal de l'application</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--cream-200);">
+              <td style="padding:.6rem 1rem;"><code style="font-family:var(--font-mono);font-size:.7rem;color:var(--terra-600);">--color-accent</code></td>
+              <td style="padding:.6rem 1rem;"><span style="display:inline-flex;align-items:center;gap:.5rem;"><span style="width:16px;height:16px;border-radius:3px;background:#C65D2B;flex-shrink:0;"></span><code style="font-family:var(--font-mono);color:var(--mocha-600);">#C65D2B</code></span></td>
+              <td style="padding:.6rem 1rem;color:var(--mocha-500);">CTA principal, liens actifs, prix</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--cream-200);">
+              <td style="padding:.6rem 1rem;"><code style="font-family:var(--font-mono);font-size:.7rem;color:var(--terra-600);">--color-text-primary</code></td>
+              <td style="padding:.6rem 1rem;"><span style="display:inline-flex;align-items:center;gap:.5rem;"><span style="width:16px;height:16px;border-radius:3px;background:#1C0A00;flex-shrink:0;"></span><code style="font-family:var(--font-mono);color:var(--mocha-600);">#1C0A00</code></span></td>
+              <td style="padding:.6rem 1rem;color:var(--mocha-500);">Titres, texte principal</td>
+            </tr>
+            <tr style="background:var(--cream-50);"><td colspan="3" style="padding:.5rem 1rem;font-size:.6rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--terra-500);">Typographie</td></tr>
+            <tr style="border-bottom:1px solid var(--cream-200);">
+              <td style="padding:.6rem 1rem;"><code style="font-family:var(--font-mono);font-size:.7rem;color:var(--terra-600);">--font-display</code></td>
+              <td style="padding:.6rem 1rem;"><code style="font-family:var(--font-mono);color:var(--mocha-600);">'Fraunces', Georgia, serif</code></td>
+              <td style="padding:.6rem 1rem;color:var(--mocha-500);">Titres de page, accroche hero</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--cream-200);">
+              <td style="padding:.6rem 1rem;"><code style="font-family:var(--font-mono);font-size:.7rem;color:var(--terra-600);">--font-sans</code></td>
+              <td style="padding:.6rem 1rem;"><code style="font-family:var(--font-mono);color:var(--mocha-600);">'Nunito', 'DM Sans', sans-serif</code></td>
+              <td style="padding:.6rem 1rem;color:var(--mocha-500);">Corps de texte, UI, boutons</td>
+            </tr>
+            <tr style="background:var(--cream-50);"><td colspan="3" style="padding:.5rem 1rem;font-size:.6rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--terra-500);">Mouvement</td></tr>
+            <tr style="border-bottom:1px solid var(--cream-200);">
+              <td style="padding:.6rem 1rem;"><code style="font-family:var(--font-mono);font-size:.7rem;color:var(--terra-600);">--ease-spring</code></td>
+              <td style="padding:.6rem 1rem;"><code style="font-family:var(--font-mono);color:var(--mocha-600);">cubic-bezier(0.34, 1.56, 0.64, 1)</code></td>
+              <td style="padding:.6rem 1rem;color:var(--mocha-500);">Apparition de cartes, hover</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--cream-200);">
+              <td style="padding:.6rem 1rem;"><code style="font-family:var(--font-mono);font-size:.7rem;color:var(--terra-600);">--duration-base</code></td>
+              <td style="padding:.6rem 1rem;"><code style="font-family:var(--font-mono);color:var(--mocha-600);">250ms</code></td>
+              <td style="padding:.6rem 1rem;color:var(--mocha-500);">Transitions hover et state changes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Footer -->
+      <div style="margin-top:4rem;padding-top:2rem;border-top:1px solid var(--cream-300);display:flex;justify-content:space-between;align-items:center;flex-wrap:gap:1rem;">
+        <div>
+          <div style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--mocha-900);margin-bottom:.25rem;">Onea<span style="color:var(--terra-500);">.</span></div>
+          <div style="font-size:.7rem;color:var(--mocha-400);">Design System v1.0 — Mai 2026</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:.7rem;color:var(--mocha-400);margin-bottom:.2rem;">Stack</div>
+          <div style="display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap;">
+            <span class="badge badge-mocha">Next.js 16</span>
+            <span class="badge badge-terra">React 19</span>
+            <span class="badge badge-teal">Tailwind v4</span>
+            <span class="badge badge-sage">TypeScript 5</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Copy toast -->
+<div class="copy-hint" id="copyHint">Copié !</div>
+
+<script>
+  // Copy hex color on swatch click
+  function copyColor(hex) {
+    navigator.clipboard.writeText(hex).then(() => {
+      const hint = document.getElementById('copyHint');
+      hint.textContent = hex + ' copié !';
+      hint.classList.add('show');
+      setTimeout(() => hint.classList.remove('show'), 2000);
+    });
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id], header.hero');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

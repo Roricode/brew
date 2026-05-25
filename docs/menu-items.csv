@@ -1,0 +1,21 @@
+categorie,nom,description,prix,mention
+Espresso,Espresso Simple,"Un shot serré, intense et aromatique, torréfié sur place chaque matin.",3.50,
+Espresso,Espresso Double,"Double ristretto corsé pour les amateurs de caféine pure, sans compromis.",4.50,
+Espresso,Espresso Macchiato,"Espresso noisette rehaussé d'une touche de mousse de lait veloutée.",4.00,Spécialité maison
+Boissons à base d'espresso,Cappuccino,"Espresso, lait vapeur et mousse crémeuse en parts égales — l'équilibre parfait.",5.50,
+Boissons à base d'espresso,Latte Caramel Artisanal,"Espresso allongé, lait vapeur soyeux et sirop caramel beurre salé fait maison.",6.50,Spécial maison
+Boissons à base d'espresso,Flat White,"Double ristretto et lait micromousse pour une texture soyeuse et une saveur intense.",5.50,
+Boissons à base d'espresso,Mocha Chocolat Noir,"Espresso, chocolat noir 70% fondu et lait vapeur — pour les gourmands exigeants.",6.50,Spécialité maison
+Boissons à base d'espresso,Americano,"Espresso allongé à l'eau chaude filtrée, doux, équilibré et sans amertume.",4.00,
+Boissons à base d'espresso,Latte Matcha,"Espresso ristretto, lait d'avoine vapeur et poudre de matcha bio du Japon.",6.50,Spécial maison
+Pâtisseries,Croissant au Beurre,"Feuilleté pur beurre AOP, croustillant en surface et fondant au cœur.",3.50,
+Pâtisseries,Pain au Chocolat,"Feuilletage généreux garni de deux barres de chocolat noir Valrhona.",4.00,
+Pâtisseries,Cannelé Bordelais,"Caramélisé en surface, moelleux à cœur et parfumé à la vanille bourbon et au rhum.",3.50,Spécialité maison
+Pâtisseries,Tarte Citron Meringuée,"Pâte sablée, crème citron jaune vif et meringue italienne légèrement brûlée.",5.50,Spécial maison
+Pâtisseries,Brownie Noix de Pécan,"Fondant intense au chocolat noir 66% avec éclats de noix de pécan grillées.",4.50,
+Sandwichs,Club Sandwich Poulet,"Poulet rôti tranché, bacon croustillant, avocat, tomate et mayo maison sur pain de mie brioché.",9.50,
+Sandwichs,Panini Jambon-Fromage,"Jambon fumé de Parme, emmental AOP fondu et moutarde à l'ancienne sur ciabatta grillée.",8.50,
+Sandwichs,Bagel Saumon Fumé,"Bagel grillé, cream cheese aux herbes, saumon fumé écossais, câpres et aneth frais.",11.00,Spécial maison
+Sandwichs,Wrap Végétarien,"Légumes grillés marinés, houmous artisanal, feta de brebis et roquette en tortilla complète.",8.50,
+Boissons Froides,Cold Brew Vanille,"Infusion froide 18 heures, adoucie d'un filet de vanille bourbon et servie sur glaçons.",6.00,Spécialité maison
+Boissons Froides,Frappe Caramel Chocolat,"Espresso glacé mixé avec lait entier, sirop caramel et copeaux de chocolat noir.",7.50,Spécial maison
